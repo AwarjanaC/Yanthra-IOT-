@@ -5,6 +5,8 @@ type EnvConfig = {
   refreshTokenTtlSeconds: number;
   cookieSecure: boolean;
   cookieDomain?: string | undefined;
+  adminEmail: string;
+  adminPassword: string;
 };
 
 const requireEnv = (name: string, fallback?: string): string => {
@@ -33,4 +35,6 @@ export const env: EnvConfig = {
   ),
   cookieSecure: process.env.COOKIE_SECURE === "true",
   cookieDomain: process.env.COOKIE_DOMAIN,
+  adminEmail: requireEnv("ADMIN_EMAIL", "admin@yanthra.lk"),
+  adminPassword: requireEnv("ADMIN_PASSWORD", "admin1234"),
 };

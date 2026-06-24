@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import { AdminRoute, ProtectedRoute } from "./components/ProtectedRoute";
 import api from "./lib/api";
@@ -8,6 +8,7 @@ import AdminNotifications from "./pages/admin/AdminNotifications";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import BlogDetail from "./pages/public/BlogDetail";
 import Blogs from "./pages/public/Blogs";
+import Home from "./pages/public/Home";
 import Login from "./pages/public/Login";
 import Marketplace from "./pages/public/Marketplace";
 import Register from "./pages/public/Register";
@@ -19,6 +20,23 @@ import UserNotifications from "./pages/user/UserNotifications";
 import UserProfile from "./pages/user/UserProfile";
 import { useAuthStore } from "./store/useAuthStore";
 import { useNotificationStore } from "./store/useNotificationStore";
+
+// Home page uses full-width layout; other pages use centred max-w-6xl
+function MainLayout({ children }: { children: React.ReactNode }) {
+  const { pathname } = useLocation();
+  const isHome = pathname === "/";
+  return (
+    <main
+      className={
+        isHome
+          ? "mx-auto w-full max-w-7xl px-6 pb-16 pt-24"
+          : "mx-auto w-full max-w-6xl px-4 pb-16 pt-24"
+      }
+    >
+      {children}
+    </main>
+  );
+}
 
 function App() {
   const setUser = useAuthStore((s) => s.setUser);
@@ -44,11 +62,11 @@ function App() {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700">
+      <div className="min-h-screen bg-[#0a0e1a]">
         <Navbar />
-        <main className="mx-auto w-full max-w-6xl px-4 pb-16 pt-24">
+        <MainLayout>
           <Routes>
-            <Route path="/" element={<Navigate to="/tutorials" replace />} />
+            <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="/tutorials" element={<Tutorials />} />
@@ -73,7 +91,7 @@ function App() {
             </Route>
             <Route path="*" element={<NotFound />} />
           </Routes>
-        </main>
+        </MainLayout>
       </div>
     </BrowserRouter>
   );

@@ -14,6 +14,7 @@ import marketplaceRoutes from "./routes/marketplaceRoutes.js";
 import communityRoutes from "./routes/communityRoutes.js";
 import notificationRoutes from "./routes/notificationRoutes.js";
 import { healthCheck } from "./controllers/healthController.js";
+import { ensureAdminUser } from "./seed/adminSeeder.js";
 
 const app = express();
 
@@ -42,6 +43,17 @@ app.use("/api/notifications", notificationRoutes);
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-});
+
+const start = async () => {
+  try {
+    await ensureAdminUser();
+    app.listen(PORT, () => {
+      console.log(`Server is running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Failed to start server:", error);
+    process.exit(1);
+  }
+};
+
+start();

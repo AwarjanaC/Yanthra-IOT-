@@ -46,7 +46,7 @@ function NavItemLink({
         [
           "relative rounded-full px-4 py-2 text-sm font-semibold transition",
           isActive
-            ? "bg-brand-500 text-slate-900"
+            ? "bg-teal-500 text-slate-900"
             : "text-slate-100/80 hover:bg-white/10",
         ].join(" ")
       }
@@ -76,7 +76,7 @@ export default function Navbar() {
     : "Guest Portal";
 
   const items = useMemo(() => {
-    if (!user) return [...COMMON_NAV, ...GUEST_NAV];
+    if (!user) return [{ label: "Home", to: "/" }, ...COMMON_NAV, ...GUEST_NAV];
     if (user.role === "ADMIN") return [...COMMON_NAV, ...ADMIN_NAV];
     return [...COMMON_NAV, ...USER_NAV];
   }, [user]);
@@ -92,8 +92,8 @@ export default function Navbar() {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-30 border-b border-white/10 bg-brand-900/80 backdrop-blur">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4">
+    <header className="fixed inset-x-0 top-0 z-30 border-b border-white/10 bg-[#0a0e1a]/90 backdrop-blur">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-4">
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -108,12 +108,17 @@ export default function Navbar() {
               <span className="block h-0.5 w-5 rounded bg-slate-100"></span>
             </div>
           </button>
-          <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-slate-200/70">
-              Yanthra
-            </p>
-            <p className="text-lg font-semibold text-slate-100">{portalLabel}</p>
-          </div>
+          <NavLink to="/" className="flex items-center gap-2">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-teal-500/40 bg-teal-500/10">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="h-4 w-4 text-teal-400">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25zm.75-12h9v9h-9v-9z" />
+              </svg>
+            </div>
+            <div>
+              <p className="text-sm font-bold text-white leading-none">Yanthra</p>
+              <p className="text-[10px] text-slate-400 leading-none mt-0.5">{portalLabel}</p>
+            </div>
+          </NavLink>
         </div>
 
         <nav className="hidden items-center gap-2 md:flex">
@@ -156,17 +161,15 @@ export default function Navbar() {
 
       {/* Mobile drawer */}
       <aside
-        className={`fixed left-0 top-0 z-50 h-full w-72 bg-brand-900 shadow-xl transition-transform md:hidden ${
+        className={`fixed left-0 top-0 z-50 h-full w-72 bg-[#0a0e1a] border-r border-white/10 shadow-xl transition-transform md:hidden ${
           drawerOpen ? "translate-x-0" : "-translate-x-full"
         }`}
         aria-hidden={!drawerOpen}
       >
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
           <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-slate-200/70">
-              Yanthra
-            </p>
-            <p className="text-lg font-semibold text-slate-100">{portalLabel}</p>
+            <p className="text-sm font-bold text-white">Yanthra</p>
+            <p className="text-xs text-slate-400">{portalLabel}</p>
           </div>
           <button
             type="button"
